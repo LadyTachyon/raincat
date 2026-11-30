@@ -13,6 +13,11 @@ import (
 )
 
 const (
+	minRoofGap = 1// blank rows required between the roof and the cat's head
+	maxRoofGap = 3// roof must be at most this many rows above the cat's head
+)
+
+const (
 	hideCursor  = "\033[?25l"
 	showCursor  = "\033[?25h"
 	altScreenOn = "\033[?1049h"
@@ -49,7 +54,7 @@ var cats = []catVariant{
 		`      /      |        `,
 		`     /  ヽ   ﾉ        `,
 		`     │  | | |         `,
-		`／￣|   | | |       `,
+		`／￣|   | | | _     `,
 		`| (￣ヽ＿_ヽ_)__)    `,
 		` ＼二つ              `,
 		},
@@ -428,11 +433,6 @@ func readKeys(out chan<- string) {
 		}
 	}
 }
-
-const (
-	minRoofGap = 1// blank rows required between the roof and the cat's head
-	maxRoofGap = 3// roof must be at most this many rows above the cat's head
-)
 
 const tailRows = 1 // bottom rows of the art that hang below the feet and may overlap code
 
